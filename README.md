@@ -57,5 +57,6 @@ Bu depo; yoğun arka plan TCP yükü altında kritik gerçek zamanlı trafiğe (
 sudo bash scripts/setup_topology.sh
 sudo bash scripts/run_experiments.sh 20
 python3 scripts/analyze_results.py
+python3 scripts/verify_submission.py
 sudo bash scripts/teardown_topology.sh
 ```
