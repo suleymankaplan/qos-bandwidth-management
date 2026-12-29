@@ -1,0 +1,52 @@
+=== PCAP Paket ve DSCP Dogrulama Ozeti (tshark) ===
+
+--- S1_idle_baseline.pcap ---
+| Interval: 7.141 secs            |
+| Col  1: Frames and bytes        |
+| Interval       | Frames | Bytes |
+| 0.000 <> 7.141 |    191 | 18542 |
+DSCP dagilimi (paket_sayisi  dscp_degeri):
+ 186 0
+
+--- S2_loaded_baseline_bufferbloat.pcap ---
+| Interval: 20.9 secs              |
+| Col  1: Frames and bytes         |
+| Interval     | Frames |   Bytes  |
+|  0.0 <> 20.9 |  56630 | 53347602 |
+DSCP dagilimi (paket_sayisi  dscp_degeri):
+56628 0
+
+--- S3_loaded_fq_codel.pcap ---
+| Interval: 20.0 secs              |
+| Col  1: Frames and bytes         |
+| Interval     | Frames |   Bytes  |
+|  0.0 <> 20.0 |  51675 | 50959656 |
+DSCP dagilimi (paket_sayisi  dscp_degeri):
+51675 0
+
+--- S4_htb_voip_video_priority.pcap ---
+| Interval: 19.5 secs              |
+| Col  1: Frames and bytes         |
+| Interval     | Frames |   Bytes  |
+|  0.0 <> 19.5 |  33159 | 32977391 |
+DSCP dagilimi (paket_sayisi  dscp_degeri):
+20887 0
+10127 34
+2143 46
+
+--- S5_per_user_limiter.pcap ---
+| Interval: 19.6 secs              |
+| Col  1: Frames and bytes         |
+| Interval     | Frames |   Bytes  |
+|  0.0 <> 19.6 |  45550 | 44818020 |
+DSCP dagilimi (paket_sayisi  dscp_degeri):
+29332 0
+16022 18
+ 196 46
+
+--- S4 Ornek Isaretli Paketler (EF=46 VoIP/ICMP, AF41=34 Video, BE=0 Bulk) ---
+1	0.000000000	10.10.1.20	10.10.2.100	1		46
+5	0.010068000	10.10.2.100	10.10.1.20	1		46
+--- AF41 (34) Video ornekleri ---
+--- S5 AF21 (18) user2 ornekleri ---
+2	0.001701000	10.10.1.20	10.10.2.100	6	5204	18

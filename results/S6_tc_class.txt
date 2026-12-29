@@ -1,0 +1,54 @@
+class htb 1:1 root rate 20Mbit ceil 20Mbit burst 32Kb cburst 32Kb 
+ Sent 44922085 bytes 29816 pkt (dropped 0, overlimits 56 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 6433 borrowed: 0 giants: 0
+ tokens: 204387 ctokens: 204387
+
+class htb 1:10 parent 1:1 leaf 10: prio 1 rate 2Mbit ceil 4Mbit burst 16Kb cburst 16Kb 
+ Sent 9800 bytes 100 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 100 borrowed: 0 giants: 0
+ tokens: 1017875 ctokens: 508937
+
+class htb 1:20 parent 1:1 leaf 20: prio 2 rate 6Mbit ceil 12Mbit burst 24Kb cburst 24Kb 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: 512000 ctokens: 256000
+
+class htb 1:30 parent 1:1 leaf 30: prio 3 rate 6Mbit ceil 10Mbit burst 24Kb cburst 24Kb 
+ Sent 24922711 bytes 16483 pkt (dropped 0, overlimits 9652 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 6170 borrowed: 4018 giants: 0
+ tokens: 132830 ctokens: 155339
+
+class htb 1:40 parent 1:1 leaf 40: prio 4 rate 6Mbit ceil 8Mbit burst 24Kb cburst 24Kb 
+ Sent 19989574 bytes 13233 pkt (dropped 0, overlimits 9118 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 7175 borrowed: 2415 giants: 0
+ tokens: 158161 ctokens: 153934
+
+class fq_codel 30:100 parent 30: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1249 count 0 lastcount 0 ldelay 1us
+class fq_codel 30:3e2 parent 30: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit -1514 count 1 lastcount 1 ldelay 8.68ms
+class fq_codel 10:6f parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 798 count 0 lastcount 0 ldelay 1us
+class fq_codel 40:15a parent 40: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1249 count 0 lastcount 0 ldelay 1us
+class fq_codel 40:1b4 parent 40: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1514 count 1 lastcount 1 ldelay 9.19ms
+class fq_codel 40:2a2 parent 40: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit -1514 count 1 lastcount 1 ldelay 12.2ms

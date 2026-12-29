@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">HTB + FQ-CoDel Hiyerarşik Kuyruk Mimarisi (veth-r-wan · 20 Mbit/s)</text>
+  <text x="480" y="53" text-anchor="middle" font-size="11.5" fill="#475569">Garanti Toplamı = 2 + 6 + 6 + 6 = 20 Mbit/s · Boş Bant Paylaşımı (ceil) ve Kullanıcı Başına Tavan (Limiter)</text>
+
+  <!-- Root qdisc -->
+  <g filter="url(#sh)">
+    <rect x="350" y="72" width="260" height="48" rx="8" fill="#0f172a"/>
+    <text x="480" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">HTB Kök Kuyruğu · handle 1:</text>
+    <text x="480" y="110" text-anchor="middle" font-size="10.5" fill="#cbd5e1">default 40 · r2q 10 · iptables CLASSIFY</text>
+  </g>
+
+  <!-- Parent class 1:1 -->
+  <line x1="480" y1="120" x2="480" y2="146" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <g filter="url(#sh)">
+    <rect x="330" y="148" width="300" height="48" rx="8" fill="#1d4ed8"/>
+    <text x="480" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Ana Darboğaz Sınıfı · class 1:1</text>
+    <text x="480" y="186" text-anchor="middle" font-size="11" fill="#dbeafe">rate 20 Mbit/s · ceil 20 Mbit/s · burst 32 KB</text>
+  </g>
+
+  <!-- Branch lines -->
+  <path d="M 480 196 L 480 216" stroke="#475569" stroke-width="2"/>
+  <path d="M 130 216 L 830 216" stroke="#475569" stroke-width="2"/>
+  <line x1="130" y1="216" x2="130" y2="238" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="363" y1="216" x2="363" y2="238" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="597" y1="216" x2="597" y2="238" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="830" y1="216" x2="830" y2="238" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Class 1:10 VoIP -->
+  <g filter="url(#sh)">
+    <rect x="30" y="240" width="200" height="122" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+    <rect x="30" y="240" width="200" height="28" rx="8" fill="#dc2626"/>
+    <rect x="30" y="258" width="200" height="10" fill="#dc2626"/>
+    <text x="130" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1:10 · VoIP &amp; ICMP (Prio 1)</text>
+    <text x="42" y="286" font-size="10.8" fill="#334155"><tspan font-weight="600">DSCP:</tspan> EF (46) · UDP 5203, ICMP</text>
+    <text x="42" y="303" font-size="10.8" fill="#334155"><tspan font-weight="600">rate:</tspan> 2 Mbit/s · <tspan font-weight="600">ceil:</tspan> 4 Mbit/s</text>
+    <rect x="42" y="316" width="176" height="34" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="130" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">fq_codel (handle 10:)</text>
+    <text x="130" y="344" text-anchor="middle" font-size="9.8" fill="#7f1d1d">target 5ms · interval 50ms</text>
+  </g>
+
+  <!-- Class 1:20 Video -->
+  <g filter="url(#sh)">
+    <rect x="263" y="240" width="200" height="122" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <rect x="263" y="240" width="200" height="28" rx="8" fill="#d97706"/>
+    <rect x="263" y="258" width="200" height="10" fill="#d97706"/>
+    <text x="363" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1:20 · Video Akışı (Prio 2)</text>
+    <text x="275" y="286" font-size="10.8" fill="#334155"><tspan font-weight="600">DSCP:</tspan> AF41 (34) · UDP 5202</text>
+    <text x="275" y="303" font-size="10.8" fill="#334155"><tspan font-weight="600">rate:</tspan> 6 Mbit/s · <tspan font-weight="600">ceil:</tspan> 12 Mbit/s</text>
+    <rect x="275" y="316" width="176" height="34" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="363" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">fq_codel (handle 20:)</text>
+    <text x="363" y="344" text-anchor="middle" font-size="9.8" fill="#78350f">target 5ms · interval 100ms</text>
+  </g>
+
+  <!-- Class 1:30 user2 -->
+  <g filter="url(#sh)">
+    <rect x="497" y="240" width="200" height="122" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+    <rect x="497" y="240" width="200" height="28" rx="8" fill="#0d9488"/>
+    <rect x="497" y="258" width="200" height="10" fill="#0d9488"/>
+    <text x="597" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1:30 · user2 Adil (Prio 3)</text>
+    <text x="509" y="286" font-size="10.8" fill="#334155"><tspan font-weight="600">DSCP:</tspan> AF21 (18) · 10.10.1.20</text>
+    <text x="509" y="303" font-size="10.8" fill="#334155"><tspan font-weight="600">rate:</tspan> 6 Mbit/s · <tspan font-weight="600">ceil:</tspan> 10 Mbit/s</text>
+    <rect x="509" y="316" width="176" height="34" rx="5" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="597" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">fq_codel (handle 30:)</text>
+    <text x="597" y="344" text-anchor="middle" font-size="9.8" fill="#134e4a">target 5ms · interval 100ms</text>
+  </g>
+
+  <!-- Class 1:40 user1 limiter -->
+  <g filter="url(#sh)">
+    <rect x="730" y="240" width="200" height="122" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+    <rect x="730" y="240" width="200" height="28" rx="8" fill="#475569"/>
+    <rect x="730" y="258" width="200" height="10" fill="#475569"/>
+    <text x="830" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1:40 · user1 Limit (Prio 4)</text>
+    <text x="742" y="286" font-size="10.8" fill="#334155"><tspan font-weight="600">DSCP:</tspan> BE (0) · 10.10.1.10 (default)</text>
+    <text x="742" y="303" font-size="10.8" fill="#334155"><tspan font-weight="600">rate:</tspan> 6 Mbit/s · <tspan font-weight="600">ceil:</tspan> 8 Mbit/s</text>
+    <rect x="742" y="316" width="176" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="830" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">fq_codel (handle 40:)</text>
+    <text x="830" y="344" text-anchor="middle" font-size="9.8" fill="#475569">Kullanıcı Başına Tavan Limiter</text>
+  </g>
+
+  <text x="480" y="385" text-anchor="middle" font-size="10.5" fill="#64748b">Şekil 2 · Her yaprak sınıfta FQ-CoDel akış bazlı adalet ve aktif kuyruk yönetimi (AQM) uygulanır.</text>
+</svg>
